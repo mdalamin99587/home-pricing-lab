@@ -1,0 +1,14 @@
+{
+  "label": "SIMULATED DATA. The numbers describe a made-up market, not real homes.",
+  "true_elasticity": -15.0,
+  "first_stage_f": 125.5,
+  "simple_model_elasticity": -6.660620302755394,
+  "quality_signal": {
+    "estimated": 0.7280343691917852,
+    "true": 0.7174490699734277
+  },
+  "quality_sd": {
+    "estimated": 0.03490694408993995,
+    "true": 0.03571365303754426
+  }
+}
