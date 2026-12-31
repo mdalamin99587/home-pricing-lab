@@ -1,0 +1,30 @@
+{
+  "label": "REAL DATA. King County home sales, May 2014 to May 2015.",
+  "sales_in_file": 21613,
+  "dropped": {
+    "no bedroom or no bathroom": 16,
+    "too many bedrooms for the size": 1
+  },
+  "sizes": {
+    "train": 15599,
+    "calibration": 3122,
+    "test": 2875
+  },
+  "chosen": {
+    "Ridge regression": {
+      "alpha": 0.01
+    },
+    "Gradient boosting": {
+      "learning_rate": 0.05,
+      "max_iter": 600,
+      "max_leaf_nodes": 31,
+      "seed": 20261231
+    },
+    "winner": "Gradient boosting"
+  },
+  "boosting_minus_ridge_median_abs_pct_error": {
+    "difference": -0.010198100021151624,
+    "low": -0.014603841572036721,
+    "high": -0.006611867586681713
+  }
+}

@@ -1,0 +1,12 @@
+model,setting,cv_rmse_log
+Ridge regression,{'alpha': 0.001},0.166007
+Ridge regression,{'alpha': 0.01},0.165869
+Ridge regression,{'alpha': 0.1},0.165886
+Ridge regression,{'alpha': 1.0},0.166191
+Ridge regression,{'alpha': 10.0},0.168993
+Gradient boosting,"{'learning_rate': 0.05, 'max_iter': 300, 'max_leaf_nodes': 15, 'seed': 20261231}",0.164345
+Gradient boosting,"{'learning_rate': 0.05, 'max_iter': 600, 'max_leaf_nodes': 15, 'seed': 20261231}",0.162540
+Gradient boosting,"{'learning_rate': 0.05, 'max_iter': 600, 'max_leaf_nodes': 31, 'seed': 20261231}",0.162204
+Gradient boosting,"{'learning_rate': 0.05, 'max_iter': 600, 'max_leaf_nodes': 63, 'seed': 20261231}",0.164084
+Gradient boosting,"{'learning_rate': 0.05, 'max_iter': 1200, 'max_leaf_nodes': 31, 'seed': 20261231}",0.163423
+Gradient boosting,"{'learning_rate': 0.1, 'max_iter': 300, 'max_leaf_nodes': 15, 'seed': 20261231}",0.163174

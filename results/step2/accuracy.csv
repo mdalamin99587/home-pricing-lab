@@ -1,0 +1,5 @@
+model,median_abs_pct_error,share_within_10pct,share_within_20pct,median_pct_error,rmse_log
+Price per sqft by zipcode,0.149034,0.336000,0.625043,-0.075003,0.269138
+Ridge regression,0.109286,0.458087,0.779478,-0.077056,0.193197
+Gradient boosting,0.099088,0.506087,0.816000,-0.061076,0.180281
+"Gradient boosting, weekly refresh",0.086187,0.557913,0.828174,-0.018415,0.171084
