@@ -1,0 +1,62 @@
+# TRUE PARAMETERS OF THE SIMULATED HOUSING MARKET
+#
+# Everything in this file is an ASSUMPTION chosen for this project.
+# None of these numbers were estimated from real data.
+# Because we choose them, we know the right answer, and in Step 3 we can
+# check whether an estimator finds it.
+#
+# The elasticity, the number of visits and the holding cost were chosen together, so that the
+# price that earns the most is a few percent above value. With a weaker elasticity, waiting
+# for a very high price would always win, which is not believable.
+
+seed: 20261231          # same seed = same data every time
+n_homes: 20000          # number of simulated listings
+max_weeks: 26           # stop following a home after this many weeks
+
+home_value:
+  base_value: 400000    # dollars, for a typical home in an average zone
+  sqft_median: 1800
+  sqft_log_sd: 0.35     # spread of home size (in logs)
+  size_elasticity: 0.70 # 1% more square feet -> 0.70% more value
+  age_effect: -0.003    # each year of age -> about 0.3% less value
+  age_max: 80
+  hidden_quality_sd: 0.06  # quality that people see but the data does not
+
+# value:   log effect on home value
+# buyers:  log effect on buyer arrivals (hot or cold zone)
+# premium: log effect on the list price premium
+zones:
+  Center:  {share: 0.20, value: 0.25,  buyers: 0.30,  premium: 0.030}
+  North:   {share: 0.25, value: 0.10,  buyers: 0.10,  premium: 0.010}
+  East:    {share: 0.20, value: 0.00,  buyers: 0.00,  premium: 0.000}
+  South:   {share: 0.20, value: -0.10, buyers: -0.10, premium: -0.010}
+  Outer:   {share: 0.15, value: -0.25, buyers: -0.30, premium: -0.030}
+
+list_price:
+  base_premium: 0.04          # typical list price is about 4% above value
+  quality_passthrough: 0.90   # share of hidden quality put into the price
+  unusual_size_premium: -0.10 # analysts price very small or large homes lower
+  n_analysts: 40              # pricing analysts, assigned to homes at random
+  analyst_style_sd: 0.03      # some analysts price high, some price low
+  noise_sd: 0.04              # everything else
+  sorting_on_quality: 0.0     # share of homes NOT assigned at random (stress test only)
+
+buyers:
+  arrivals_per_week: 6.0      # average buyer visits per week
+  season_strength: 0.25       # how much spring and fall differ (in logs)
+  season_peak_week: 20        # calendar week with the most buyers
+  unusual_size_effect: -0.60  # very small or large homes get fewer visits
+
+demand:
+  buy_probability_at_value: 0.02  # chance one visitor buys when price = value
+  price_elasticity: -15.0         # THE KEY TRUE NUMBER (see docs/step1.md)
+
+price_cuts:
+  first_cut_week: 4     # no cuts before this week
+  weekly_chance: 0.30   # chance of a cut in each later week
+  cut_size: 0.025       # each cut lowers the price by 2.5%
+
+holding_cost:
+  annual_financing_rate: 0.12       # share of home value per year (cost of capital)
+  annual_tax_insurance_rate: 0.02   # share of home value per year
+  fixed_weekly_cost: 100            # dollars per week (utilities, upkeep)

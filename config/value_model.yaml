@@ -1,0 +1,34 @@
+# SETTINGS FOR THE HOME VALUE MODEL (STEP 2, REAL DATA)
+#
+# These choices were fixed with the training period only.
+# The test period (April and May 2015) is used once, for the final report.
+
+data:
+  # King County, WA home sales, May 2014 to May 2015. Public domain (CC0).
+  # The address points to one fixed version, and the code checks the fingerprint.
+  url: "https://raw.githubusercontent.com/moderndive/moderndive/8308bbb291b0a622cf19d10238815cd27c7b8002/data-raw/kc_house_data.csv"
+  sha256: "d0875baa0251b21d4bdc9d2ae940a4fe0bb6009824f23dd0e2a5b2bf04557b7e"
+  min_sqft_per_bedroom: 100   # below this the record is an error (33 bedrooms in 1,620 sqft)
+
+split:
+  calibration_start: "2015-02-01"   # train on sales before this date
+  test_start: "2015-04-01"          # test on sales from this date on
+
+tuning:
+  # Each month is predicted with sales from earlier months only.
+  fold_starts: ["2014-09-01", "2014-10-01", "2014-11-01", "2014-12-01", "2015-01-01"]
+  ridge_alphas: [0.001, 0.01, 0.1, 1.0, 10.0]
+  boosting_grid:
+    - {learning_rate: 0.05, max_iter: 300, max_leaf_nodes: 15}
+    - {learning_rate: 0.05, max_iter: 600, max_leaf_nodes: 15}
+    - {learning_rate: 0.05, max_iter: 600, max_leaf_nodes: 31}
+    - {learning_rate: 0.05, max_iter: 600, max_leaf_nodes: 63}
+    - {learning_rate: 0.05, max_iter: 1200, max_leaf_nodes: 31}
+    - {learning_rate: 0.10, max_iter: 300, max_leaf_nodes: 15}
+
+intervals:
+  levels: [0.50, 0.80, 0.90, 0.95]
+  window_days: 28       # the weekly refresh uses sales from the last 28 days
+  report_lag_days: 7    # a sale is known only 7 days after it closes
+
+seed: 20261231

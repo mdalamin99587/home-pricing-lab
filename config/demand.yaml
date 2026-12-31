@@ -1,0 +1,11 @@
+# SETTINGS FOR THE ELASTICITY ESTIMATES (STEP 3)
+
+n_folds: 5             # cross-fitting folds for double machine learning
+seed: 20261231
+
+repeats:               # python scripts/run_step3.py --repeats   (takes a while)
+  markets: 200         # simulated markets with the main settings
+  stress_markets: 100  # simulated markets for each harder case
+  workers: 2
+  hidden_quality: [0.10, 0.15]   # more hidden quality than the 0.06 in Step 1
+  sorting_on_quality: 0.10       # 10% of homes are NOT assigned at random

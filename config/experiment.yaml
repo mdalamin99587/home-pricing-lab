@@ -1,0 +1,14 @@
+# SETTINGS FOR THE PRICING A/B TEST (STEP 5)
+# Written before the test is run, as in a real test plan.
+
+design:
+  smallest_effect: 2500     # dollars per home. A smaller gain is not worth the change.
+  significance: 0.05        # two-sided
+  power: 0.80
+  treated_share: 0.5
+
+checks:
+  repeated_tests: 1000      # simulated tests with no effect, to check errors and power
+  truth_repeats: 100        # repeats used to compute the true effect of each home
+
+seed: 555

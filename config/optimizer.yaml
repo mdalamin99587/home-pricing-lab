@@ -1,0 +1,18 @@
+# SETTINGS FOR THE PRICE OPTIMIZER (STEP 4)
+#
+# All dollar assumptions are chosen for this project. They are not from any company.
+# Weekly holding costs come from config/simulation.yaml, so they are written only once.
+
+economics:
+  purchase_price_share: 0.93    # we bought the home at 93% of its predicted value
+  selling_cost_share: 0.02      # fees when the home sells
+  liquidation_discount: 0.10    # an unsold home goes to an investor at 10% below true value
+
+risk:
+  risk_aversion: 0.10           # we give up $0.10 of expected profit to remove $1 of risk
+
+limits:
+  max_weeks: 26                 # after this many weeks the home is liquidated
+  lowest_list_price: -0.15      # log distance from our best guess of the value
+  highest_list_price: 0.25
+  max_weekly_cut: 0.05          # at most 5% per week. Prices never go up.
