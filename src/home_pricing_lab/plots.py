@@ -217,16 +217,15 @@ def plot_step5(
         rows = groups.assign(
             **{name: groups[name] / thousand for name in ("effect", "low", "high", "true_effect")}
         )
-        y = np.arange(len(rows))[::-1].astype(float)
         style = (rows["question"] == "Analyst's usual pricing").to_numpy()
-        y[style] += 0.7
-        _dots(right, rows, "effect", BLUE, y)
-        right.scatter(rows["true_effect"], y - 0.22, marker="D", s=18, color=BLACK)
+        height = np.arange(len(rows))[::-1] + np.where(style, 0.7, 0.0)
+        _dots(right, rows, "effect", BLUE, height)
+        right.scatter(rows["true_effect"], height - 0.22, marker="D", s=18, color=BLACK)
         names = [
             f"{g}-pricing analysts" if is_style else f"{g} zone"
             for g, is_style in zip(rows["group"], style, strict=True)
         ]
-        right.set_yticks(y, names)
+        right.set_yticks(height, names)
         right.set_xlim(0)
         right.set_xlabel("Gain in profit per home ($1,000)")
         right.set_title("Largest where analysts price low")

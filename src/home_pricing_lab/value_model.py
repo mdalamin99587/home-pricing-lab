@@ -131,7 +131,7 @@ def tune(
         rows.append({"setting": str(setting), "cv_rmse_log": root_mean_square(errors)})
         all_errors.append(errors)
     table = pd.DataFrame(rows)
-    best = int(table["cv_rmse_log"].idxmin())
+    best = int(np.argmin(table["cv_rmse_log"].to_numpy()))
     return dict(grid[best]), table, all_errors[best]
 
 

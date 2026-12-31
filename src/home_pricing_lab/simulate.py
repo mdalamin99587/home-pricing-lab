@@ -198,7 +198,7 @@ def simulate_weeks(
     if price_plan is not None and price_plan.shape != (len(listings), config.max_weeks):
         raise ValueError("price_plan needs one row per home and one column per week")
     price = listings["first_list_price"].to_numpy().copy()
-    still_listed = np.arange(len(listings))  # row numbers of unsold homes
+    still_listed: np.ndarray = np.arange(len(listings))  # row numbers of unsold homes
     weeks = []
 
     for week in range(1, config.max_weeks + 1):
