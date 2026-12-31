@@ -1,0 +1,22 @@
+{
+  "label": "SIMULATED DATA. The numbers describe a made-up market, not real homes.",
+  "plan": {
+    "past_sd": 38141.2385042656,
+    "r_squared": 0.3956519065662889,
+    "homes_without_cuped": 7308,
+    "homes_with_cuped": 4417
+  },
+  "homes_in_test": 7308,
+  "sample_ratio_p_value": 1.0,
+  "true_effect": 6779.856435026802,
+  "equal_effects_p_values_holm": {
+    "Analyst's usual pricing": 0.0017064892202979622,
+    "Zone": 0.2362248753422669
+  },
+  "repeated_tests": {
+    "false_alarms_raw": 0.055,
+    "false_alarms_cuped": 0.045,
+    "power_raw": 0.581,
+    "power_cuped": 0.789
+  }
+}
